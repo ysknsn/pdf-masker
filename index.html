@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Masker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>PDF Masker</h1>
+            <p>Draw white masks on PDF files and save them</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload Area -->
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <div class="upload-icon">📄</div>
+                    <h3>Upload PDF File</h3>
+                    <p>Drag & drop a file or click to select</p>
+                    <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+                    <button class="upload-btn" id="uploadBtn">Select File</button>
+                </div>
+            </div>
+
+            <!-- PDF Display Area -->
+            <div class="pdf-container" id="pdfContainer" style="display: none;">
+                <div class="pdf-controls">
+                    <div class="page-controls">
+                        <button id="prevPage" class="control-btn">← Previous Page</button>
+                        <span id="pageInfo">Page 1 / 1</span>
+                        <button id="nextPage" class="control-btn">Next Page →</button>
+                    </div>
+
+                </div>
+
+                <div class="pdf-viewer">
+                    <div class="pdf-page-container">
+                        <canvas id="pdfCanvas"></canvas>
+                        <div id="maskLayer" class="mask-layer"></div>
+                    </div>
+                </div>
+
+                <div class="action-controls">
+                    <button id="clearMasks" class="action-btn danger">Clear Masks</button>
+                    <button id="savePdf" class="action-btn primary">Save PDF</button>
+                </div>
+
+                <div class="usage-info">
+                    <h4>Mask Operation Guide</h4>
+                    <ul>
+                        <li><strong>Create Mask</strong>: Drag mouse to draw mask</li>
+                        <li><strong>Select Mask</strong>: Click mask to select</li>
+                        <li><strong>Move Mask</strong>: Drag selected mask to move</li>
+                        <li><strong>Delete Mask</strong>:
+                            <ul>
+                                <li>Click "×" button on mask</li>
+                                <li>Right-click mask and select "Delete Mask"</li>
+                                <li>Press Delete key on selected mask</li>
+                                <li>Double-click mask</li>
+                            </ul>
+                        </li>
+                        <li><strong>Duplicate Mask</strong>: Right-click mask and select "Duplicate Mask"</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <!-- Status Display -->
+        <div class="status-bar" id="statusBar">
+            <span id="statusText">Please upload a PDF file</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
